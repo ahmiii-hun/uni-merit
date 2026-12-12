@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UniMerit Pakistan | Your Admission Companion</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="site-header">
+        <a href="#home" class="brand" aria-label="UniMerit Pakistan Home">
+            <svg class="brand-icon" viewBox="0 0 64 64" aria-hidden="true">
+                <defs>
+                    <linearGradient id="logo-gradient" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#4f8cff"/>
+                        <stop offset="100%" stop-color="#08c8e8"/>
+                    </linearGradient>
+                </defs>
+                <rect width="64" height="64" rx="18" fill="url(#logo-gradient)"/>
+                <path d="M10 24 L32 13 L54 24 L32 35 Z" fill="#fff"/>
+                <path d="M19 29 V41 C27 48 37 48 45 41 V29 L32 36 Z" fill="#fff"/>
+                <path d="M52 25 V39" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+                <circle cx="52" cy="43" r="3" fill="#fff"/>
+            </svg>
+
+            <span class="brand-text">
+                <strong>Uni<span>Merit</span>.</strong>
+                <small>PAKISTAN</small>
+            </span>
+        </a>
+
+        <button class="menu-toggle" id="menu-toggle" aria-label="Toggle navigation">
+            ☰
+        </button>
+
+        <nav class="main-nav" id="main-nav">
+            <a href="#home" class="nav-link active">Home</a>
+            <a href="#universities" class="nav-link">Universities</a>
+            <a href="#calculator" class="nav-link">Calculator</a>
+            <a href="#formulas" class="nav-link">Formula Database</a>
+            <a href="#about" class="nav-link">About</a>
+        </nav>
+
+        <div class="header-actions">
+            <a href="#signin" class="btn btn-outline btn-small">Sign In</a>
+            <a href="#signup" class="btn btn-primary btn-small">Sign Up</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- Home -->
+        <section class="page-section hero-section" id="home">
+            <div class="hero-content">
+                <span class="eyebrow">
+                    <span class="status-dot"></span>
+                    YOUR ADMISSION COMPANION
+                </span>
+
+                <h1>
+                    Your Future.<br>
+                    Your University.<br>
+                    <span>Your Choice.</span>
+                </h1>
+
+                <p class="hero-description">
+                    Calculate your aggregate, explore top universities,
+                    and plan your admission journey with UniMerit Pakistan.
+                </p>
+
+                <div class="hero-actions">
+                    <a href="#calculator" class="btn btn-primary">
+                         Start Calculator <span>→</span>
+                    </a>
+                    <a href="#universities" class="btn btn-outline">
+                        Explore Universities
+                    </a>
+                </div>
+
+                <div class="hero-note">
+                    <span>✓</span>
+                    Your admission journey, organized in one place.
+                </div>
+            </div>
+
+            <div class="hero-visual" aria-label="Graduation illustration">
+                <div class="orbit orbit-one"></div>
+                <div class="orbit orbit-two"></div>
+                <div class="visual-glow"></div>
+
+                <div class="graduation-cap">
+                    <div class="cap-board"></div>
+                    <div class="cap-base"></div>
+                    <div class="cap-tassel"></div>
+                </div>
+
+                <div class="book book-top">DREAM · PREPARE · ACHIEVE</div>
+                <div class="book book-bottom"></div>
+
+                <div class="visual-label label-one">✦ Academic Goals</div>
+                <div class="visual-label label-two">✦ Your Future</div>
+            </div>
+
+            <div class="hero-features">
+                <article class="feature-card">
+                    <div class="feature-icon">▦</div>
+                    <div>
+                        <h3>Aggregate Calculator</h3>
+                        <p>Calculate your merit accurately</p>
+                    </div>
+                </article>
+
+                <article class="feature-card">
+                    <div class="feature-icon">▤</div>
+                    <div>
+                        <h3>Top Universities</h3>
+                        <p>Explore major universities</p>
+                    </div>
+                </article>
+
+                <article class="feature-card">
+                    <div class="feature-icon">▥</div>
+                    <div>
+                        <h3>Formula Database</h3>
+                        <p>Review available merit criteria</p>
+                    </div>
+                </article>
+
+                <article class="feature-card">
+                    <div class="feature-icon">↗</div>
+                    <div>
+                        <h3>Admission Guide</h3>
+                        <p>Plan your academic journey</p>
+                    </div>
+                </article>
+            </div>
+
+            <div class="featured-heading">
+                <span></span>
+                <h2>Our Featured <span>Universities</span></h2>
+                <span></span>
+            </div>
+
+            <div class="featured-grid" id="featured-grid"></div>
+        </section>
+
+        <!-- Universities -->
+        <section class="page-section content-section" id="universities">
+            <div class="section-heading">
+                <span class="eyebrow">EXPLORE YOUR OPTIONS</span>
+                <h2>Top Computing & Engineering <span>Universities</span></h2>
+                <p>Explore universities and find the admission criteria that matter to you.</p>
+            </div>
+
+            <div class="university-tools">
+                <input
+                    type="search"
+                    id="university-search"
+                    placeholder="Search universities..."
+                    aria-label="Search universities"
+                >
+
+                <div class="filter-buttons" aria-label="Filter universities">
+                    <button class="filter-btn active" data-filter="all">All</button>
+                    <button class="filter-btn" data-filter="computing">Computing</button>
+                    <button class="filter-btn" data-filter="engineering">Engineering</button>
+                    <button class="filter-btn" data-filter="business">Business</button>
+                </div>
+            </div>
+
+            <div class="university-grid" id="university-grid"></div>
+            <p class="empty-message" id="university-empty" hidden>No universities match your search.</p>
+        </section>
+
+        <!-- Calculator -->
+        <section class="page-section content-section" id="calculator">
+            <div class="section-heading">
+                <span class="eyebrow">PLAN YOUR ADMISSION</span>
+                <h2>Aggregate <span>Calculator</span></h2>
+                <p>Choose a university and enter your marks to calculate a weighted aggregate.</p>
+            </div>
+
+            <div class="calculator-layout">
+                <form class="calculator-panel" id="aggregate-form">
+                    <div class="form-field">
+                        <label for="calc-university">Select University</label>
+                        <select id="calc-university" required>
+                            <option value="">Choose a university</option>
+                        </select>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="calc-category">Select Category</label>
+                        <select id="calc-category" required>
+                            <option value="">Choose a category</option>
+                        </select>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="calc-session">Admission Session</label>
+                        <select id="calc-session" required>
+                            <option value="">Choose a session</option>
+                            <option value="2026">2026</option>
+                            <option value="2025">2025</option>
+                            <option value="2024">2024</option>
+                        </select>
+                    </div>
+
+                    <div id="marks-fields" class="marks-fields">
+                        <p class="helper-text">Select a university, category, and session to show the required marks fields.</p>
+                    </div>
+
+                    <p class="form-message" id="calculator-message" role="status"></p>
+
+                    <div class="calculator-actions">
+                        <button type="submit" class="btn btn-primary">Calculate Aggregate</button>
+                        <button type="button" class="btn btn-outline" id="reset-calculator">Reset</button>
+                    </div>
+                </form>
+
+                <aside class="result-panel" aria-live="polite">
+                    <div class="result-symbol">%</div>
+                    <p class="result-label">Your Aggregate</p>
+                    <div class="result-number" id="aggregate-result">—</div>
+                    <div class="result-status" id="aggregate-status">Enter your marks to calculate</div>
+                    <p class="result-description" id="aggregate-description">
+                        Your result will appear here after calculation.
+                    </p>
+                </aside>
+            </div>
+
+            <p class="disclaimer">
+                Aggregate results are estimates based on the displayed formula. Always check
+                the university's official admission notice before making admission decisions.
+            </p>
+        </section>
+
+        <!-- Formula Database -->
+        <section class="page-section content-section" id="formulas">
+            <div class="section-heading">
+                <span class="eyebrow">ADMISSION CRITERIA</span>
+                <h2>Formula <span>Database</span></h2>
+                <p>Review the available formula components and their weightages.</p>
+            </div>
+
+            <div class="formula-tools">
+                <input
+                    type="search"
+                    id="formula-search"
+                    placeholder="Search university or category..."
+                    aria-label="Search formulas"
+                >
+            </div>
+
+            <div class="table-wrapper">
+                <table class="formula-table">
+                    <thead>
+                        <tr>
+                            <th>University</th>
+                            <th>Category</th>
+                            <th>Session</th>
+                            <th>Formula</th>
+                            <th>Data status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="formula-table-body"></tbody>
+                </table>
+            </div>
+            <p class="empty-message" id="formula-empty" hidden>No formulas match your search.</p>
+        </section>
+
+        <!-- About -->
+        <section class="page-section content-section" id="about">
+            <div class="section-heading">
+                <span class="eyebrow">ABOUT THE PROJECT</span>
+                <h2>Smarter Choices. <span>Brighter Future.</span></h2>
+                <p>
+                    UniMerit Pakistan is a student project designed to make university
+                    admission information easier to explore and understand.
+                </p>
+            </div>
+
+            <div class="about-grid">
+                <article class="about-card">
+                    <div class="feature-icon">✓</div>
+                    <h3>Simple to Use</h3>
+                    <p>Explore universities and calculate an aggregate in a few steps.</p>
+                </article>
+                <article class="about-card">
+                    <div class="feature-icon">▦</div>
+                    <h3>Organized Criteria</h3>
+                    <p>Review available admission formula components in one place.</p>
+                </article>
+                <article class="about-card">
+                    <div class="feature-icon">✦</div>
+                    <h3>Built for Students</h3>
+                    <p>Designed to support students as they plan their next academic step.</p>
+                </article>
+                <article class="about-card">
+                    <div class="feature-icon">🎓</div>
+                    <h3>Advisors:<br></h3>
+                    <h4>Muhammad Akmal <br> Muhammad Muzammil</h4>
+                    <br>
+                    <p>PUCIT ,Quaid-e-Azam campus,Lahore.</p>
+                </article>
+            </div>
+            
+        </section>
+
+        <!-- Sign In -->
+        <section class="page-section auth-section" id="signin">
+            <div class="auth-card">
+                <div class="auth-logo" data-logo-mark>🎓</div>
+                <h2>Welcome Back!</h2>
+                <p>Sign in to continue to UniMerit</p>
+
+                <form id="signin-form">
+                    <div class="form-field">
+                        <label for="signin-email">Email Address</label>
+                        <input type="email" id="signin-email" required placeholder="you@example.com">
+                    </div>
+                    <div class="form-field">
+                        <label for="signin-password">Password</label>
+                        <input type="password" id="signin-password" required placeholder="Enter password">
+                    </div>
+                    <button type="submit" class="btn btn-primary auth-submit">Sign In</button>
+                    <p class="form-message" id="signin-message" role="status"></p>
+                </form>
+
+                <p class="auth-switch">Don't have an account? <a href="#signup">Create Account</a></p>
+               
+            </div>
+        </section>
+
+        <!-- Sign Up -->
+        <section class="page-section auth-section" id="signup">
+            <div class="auth-card">
+                <div class="auth-logo" data-logo-mark>🎓</div>
+                <h2>Create Your Account</h2>
+                <p>Join UniMerit for a smarter admission journey</p>
+
+                <form id="signup-form">
+                    <div class="form-field">
+                        <label for="signup-name">Full Name</label>
+                        <input type="text" id="signup-name" required minlength="3" placeholder="Your full name">
+                    </div>
+                    <div class="form-field">
+                        <label for="signup-email">Email Address</label>
+                        <input type="email" id="signup-email" required placeholder="you@example.com">
+                    </div>
+                    <div class="form-field">
+                        <label for="signup-password">Password</label>
+                        <input type="password" id="signup-password" required minlength="8" placeholder="At least 8 characters">
+                    </div>
+                    <div class="form-field">
+                        <label for="signup-confirm">Confirm Password</label>
+                        <input type="password" id="signup-confirm" required minlength="8" placeholder="Re-enter password">
+                    </div>
+                    <button type="submit" class="btn btn-primary auth-submit">Create Account</button>
+                    <p class="form-message" id="signup-message" role="status"></p>
+                </form>
+
+                <p class="auth-switch">Already have an account? <a href="#signin">Sign In</a></p>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <a href="#home" class="brand footer-brand" aria-label="UniMerit Pakistan Home">
+            <svg class="brand-icon" viewBox="0 0 64 64" aria-hidden="true">
+                <rect width="64" height="64" rx="18" fill="#168cff"/>
+                <path d="M10 24 L32 13 L54 24 L32 35 Z" fill="#fff"/>
+                <path d="M19 29 V41 C27 48 37 48 45 41 V29 L32 36 Z" fill="#fff"/>
+            </svg>
+            <span class="brand-text">
+                <strong>Uni<span>Merit</span>.</strong>
+                <small>PAKISTAN</small>
+            </span>
+        </a>
+        
+
+        <p>Smart Choices. Bright Future.</p>
+        
+    </footer>
+    
+
+</body>
+</html>
