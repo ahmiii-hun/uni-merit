@@ -10,13 +10,11 @@ https://ahmiii-hun.github.io/uni-merit/
 - Instant results with no page reload
 
 ## Technologies Used
-- HTML5
-- CSS3
+- HTML
+- CSS
 - JavaScript
 
-## How to Run
-1. Download or clone this repository
-2. Open `index.html` in your browser
+
 
 ## Author
-Your Name, [LinkedIn](your-linkedin-profile-link)
+Muhammad Ahmad, [LinkedIn](your-linkedin-profile-link)
