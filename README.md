@@ -17,4 +17,4 @@ https://ahmiii-hun.github.io/uni-merit/
 
 
 ## Author
-Muhammad Ahmad, [LinkedIn](your-linkedin-profile-link)
+Muhammad Ahmad, www.linkedin.com/in/muhammad-ahmad-736a9b455
